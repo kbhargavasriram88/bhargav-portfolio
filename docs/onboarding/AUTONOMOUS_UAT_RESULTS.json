@@ -1,0 +1,4730 @@
+{
+  "runId": "AU-20261222-a01",
+  "readiness": "PARTIALLY VERIFIED — BLOCKED",
+  "artifactDirectory": "artifacts/onboarding-uat/AU-20261222-a01/",
+  "environments": {
+    "original": "portfolio_uat",
+    "test": "portfolio_uat_autonomous"
+  },
+  "counts": {
+    "PASS": 62,
+    "FIXED_RETESTED": 1,
+    "FAIL": 12
+  },
+  "automated": {
+    "typegen": 0,
+    "typecheck": 0,
+    "vitest": [
+      {
+        "attempt": 1,
+        "exit": 0,
+        "durationMs": 32001
+      },
+      {
+        "attempt": 2,
+        "exit": 0,
+        "durationMs": 30119
+      }
+    ]
+  },
+  "preservation": {
+    "status": "FAIL",
+    "database": "portfolio_uat",
+    "collections": 71,
+    "records": 54,
+    "drift": {
+      "onboardingactivityevents": {
+        "removed": 0,
+        "changed": 0,
+        "added": 1
+      },
+      "onboardingdrafts": {
+        "removed": 0,
+        "changed": 1,
+        "added": 0
+      },
+      "paymentconfigversions": {
+        "removed": 0,
+        "changed": 0,
+        "added": 1
+      }
+    },
+    "review": {
+      "status": "NEEDS_OWNER_DECISION",
+      "recognition": "Owner did not recognize either observed change",
+      "auditArtifact": "owner-drift-audit.json",
+      "originalRecordsReverted": false
+    }
+  },
+  "fixtureManifest": "fixture-cleanup-dry-run.json",
+  "fixtureReferences": [
+    {
+      "artifact": "live-cases-retest-1797948047899.json",
+      "fixtures": {}
+    },
+    {
+      "artifact": "live-cases-retest-1797948117117.json",
+      "fixtures": {}
+    },
+    {
+      "artifact": "live-cases-retest-1797948405520.json",
+      "fixtures": {
+        "initializedSettings": [
+          "6b2a7f66ae1bf90338146fcf",
+          "6b2a7f66ae1bf90338146fd3"
+        ],
+        "originalAdmin": {
+          "userId": "6b2a7e90d290056f79a8ed2f",
+          "origin": "isolated bootstrap"
+        },
+        "admin": {
+          "userId": "6b2a83fdbcaca857f9b8a551",
+          "origin": "isolated bootstrap"
+        },
+        "category": "6b2a84506f418e6d31984149",
+        "businessType": "6b2a84506f418e6d3198414b",
+        "questionnaire": "6b2a84526f418e6d31984150",
+        "homeFeature": "6b2a845c6f418e6d31984159",
+        "catalogSnapshot": "6b2a845f6f418e6d3198415d",
+        "pricingRule": "6b2a84606f418e6d3198415f",
+        "coupon": "6b2a84606f418e6d31984162",
+        "guestDraft": "6b2a84646f418e6d31984168",
+        "client-a": {
+          "clientId": "6b2a846f6f418e6d31984174",
+          "userId": "6b2a846f6f418e6d31984173"
+        },
+        "client-b": {
+          "clientId": "6b2a848e6f418e6d31984189",
+          "userId": "6b2a848e6f418e6d31984188"
+        },
+        "client-empty": {
+          "clientId": "6b2a84946f418e6d31984191",
+          "userId": "6b2a84946f418e6d31984190"
+        },
+        "BI03-csv": {
+          "collection": "catalogfeatures",
+          "id": "6b2a862e6f418e6d319841b0"
+        },
+        "BI04-csv": {
+          "collection": "pricingruleversions",
+          "id": "6b2a862f6f418e6d319841b8"
+        }
+      }
+    },
+    {
+      "artifact": "live-cases-retest.json",
+      "fixtures": {}
+    },
+    {
+      "artifact": "live-cases.json",
+      "fixtures": {
+        "admin": {
+          "userId": "6b2a7e90d290056f79a8ed2f",
+          "origin": "isolated bootstrap"
+        }
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "AU01",
+      "matchingPriorScenario": "T01",
+      "observedCaseIds": [
+        "AU01-public-catalog",
+        "AU01-public-coupons",
+        "AU01-public-disclosures",
+        "AU01-public-document-templates",
+        "AU01-public-documents",
+        "AU01-public-payment-config",
+        "AU01-public-payments",
+        "AU01-public-pricing",
+        "AU01-public-projects",
+        "AU01-public-questionnaires",
+        "AU01-public-quotes",
+        "AU01-public-taxonomy",
+        "AU01-public-uat",
+        "AU01-asset",
+        "AU01-admin-catalog",
+        "AU01-admin-coupons",
+        "AU01-admin-disclosures",
+        "AU01-admin-document-templates",
+        "AU01-admin-documents",
+        "AU01-admin-payment-config",
+        "AU01-admin-payments",
+        "AU01-admin-pricing",
+        "AU01-admin-projects",
+        "AU01-admin-questionnaires",
+        "AU01-admin-quotes",
+        "AU01-admin-taxonomy",
+        "AU01-admin-uat"
+      ],
+      "executed": 27,
+      "passed": 27,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU02",
+      "matchingPriorScenario": "T02",
+      "observedCaseIds": [
+        "AU02-01",
+        "AU02-02",
+        "AU02-checklist"
+      ],
+      "executed": 3,
+      "passed": 3,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU03",
+      "matchingPriorScenario": "T03",
+      "observedCaseIds": [
+        "AU03-01",
+        "AU03-02"
+      ],
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU04",
+      "matchingPriorScenario": "T04",
+      "observedCaseIds": [
+        "AU04-unknown-type",
+        "AU04-01"
+      ],
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU05",
+      "matchingPriorScenario": "T05",
+      "observedCaseIds": [
+        "AU05-01",
+        "AU05-02",
+        "AU05-edit-archive"
+      ],
+      "executed": 3,
+      "passed": 3,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU06",
+      "matchingPriorScenario": "T06",
+      "observedCaseIds": [
+        "AU06-01",
+        "AU06-02",
+        "AU06-guest-browser-start"
+      ],
+      "executed": 3,
+      "passed": 2,
+      "failed": 1,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU07",
+      "matchingPriorScenario": "T07",
+      "observedCaseIds": [
+        "AU07-01"
+      ],
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU08",
+      "matchingPriorScenario": "T08",
+      "observedCaseIds": [
+        "AU08-client-a",
+        "AU08-client-b",
+        "AU08-client-empty",
+        "AU08-workflow-client-a",
+        "AU08-workflow-client-b"
+      ],
+      "executed": 5,
+      "passed": 3,
+      "failed": 2,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU09",
+      "matchingPriorScenario": "T09",
+      "observedCaseIds": [],
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU10",
+      "matchingPriorScenario": "T10",
+      "observedCaseIds": [
+        "AU10-01"
+      ],
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU11",
+      "matchingPriorScenario": "T11",
+      "observedCaseIds": [
+        "AU11-api-precondition"
+      ],
+      "executed": 1,
+      "passed": 0,
+      "failed": 1,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU12",
+      "matchingPriorScenario": "T12",
+      "observedCaseIds": [
+        "AU12-test-configuration"
+      ],
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU13",
+      "matchingPriorScenario": "T13",
+      "observedCaseIds": [],
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU14",
+      "matchingPriorScenario": "T14",
+      "observedCaseIds": [],
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU15",
+      "matchingPriorScenario": "T15",
+      "observedCaseIds": [],
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU16",
+      "matchingPriorScenario": "T16",
+      "observedCaseIds": [],
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU17",
+      "matchingPriorScenario": "T17",
+      "observedCaseIds": [],
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU18",
+      "matchingPriorScenario": "T18",
+      "observedCaseIds": [
+        "AU18-save-failure"
+      ],
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU19",
+      "matchingPriorScenario": "T19",
+      "observedCaseIds": [
+        "AU19-01"
+      ],
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU20",
+      "matchingPriorScenario": "T20",
+      "observedCaseIds": [
+        "AU20-root",
+        "AU20-portfolio",
+        "AU20-video-editor",
+        "AU20-video-editor-client-portal-login",
+        "AU20-request-website",
+        "AU20-portfolio-request-website",
+        "AU20-request-website-legacy",
+        "AU20-client-portal-login",
+        "AU20-local-build",
+        "AU20-built-portfolio",
+        "AU20-built-video-editor",
+        "AU20-built-video-editor-client-portal-login",
+        "AU20-built-request-website",
+        "AU20-built-portfolio-request-website",
+        "AU20-built-request-website-legacy",
+        "AU20-built-client-portal-login"
+      ],
+      "executed": 16,
+      "passed": 9,
+      "failed": 7,
+      "completeScenarioVerified": false
+    },
+    {
+      "id": "AU21",
+      "matchingPriorScenario": "T21",
+      "observedCaseIds": [
+        "AU21-rollback"
+      ],
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "completeScenarioVerified": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "AU00-ENVIRONMENT",
+      "action": "Check approved database",
+      "expected": "The approved empty namespace or its recorded autonomous run",
+      "actual": {
+        "database": "portfolio_uat_autonomous",
+        "collectionCount": 72,
+        "replicaSet": true,
+        "resume": false,
+        "continueRun": true
+      },
+      "status": "PASS",
+      "observedAt": "2026-12-22T14:21:28.780Z",
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU02-01",
+      "role": "admin",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "Authenticate normally and verify server DB, flags and local adapters.",
+      "startedAt": "2026-12-22T14:21:40.537Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "database": "portfolio_uat_autonomous",
+        "storage": "local-private-disk",
+        "notification": "local-test-sink",
+        "production": false
+      },
+      "status": "PASS",
+      "durationMs": 19732,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU01-public-catalog",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/catalog",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:31.164Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 3981,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-coupons",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/coupons",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:35.460Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1636,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-disclosures",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/disclosures",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:37.591Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1446,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/disclosures",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-document-templates",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/document-templates",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:39.278Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1062,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/document-templates",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-documents",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/documents",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:40.633Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1453,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/documents",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-payment-config",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/payment-config",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:42.478Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1336,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payment-config",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-payments",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/payments",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:44.130Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1479,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payments",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-pricing",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/pricing",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:45.864Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 2065,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-projects",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/projects",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:48.261Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1600,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/projects",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-questionnaires",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/questionnaires",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:50.249Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1589,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-quotes",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/quotes",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:52.226Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1519,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/quotes",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-taxonomy",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/taxonomy",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:54.057Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1598,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-uat",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:55.955Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 122,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "BI00-access",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/import",
+      "expected": "A regular import request is denied without an admin session.",
+      "startedAt": "2026-12-22T14:07:56.205Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "POST",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1421,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-asset",
+      "role": "logged-out",
+      "route": "/placeholder-profile.svg",
+      "expected": "The fallback image returns SVG without redirect.",
+      "startedAt": "2026-12-22T14:07:57.626Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      "status": "PASS",
+      "durationMs": 26,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU04-unknown-type",
+      "role": "guest",
+      "route": "/api/onboarding/schema",
+      "expected": "Malformed type is HTTP 400 and an unknown valid ID is HTTP 404.",
+      "startedAt": "2026-12-22T14:07:57.653Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "malformed": {
+          "method": "GET",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        "unknown": {
+          "method": "GET",
+          "status": 404,
+          "code": "NOT_FOUND"
+        }
+      },
+      "status": "PASS",
+      "durationMs": 1927,
+      "http": [
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 404,
+          "code": "NOT_FOUND"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU06-01",
+      "role": "guest",
+      "route": "/request-website",
+      "expected": "Step 1 renders and an empty Continue shows validation, without a draft write.",
+      "startedAt": "2026-12-22T14:07:59.777Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "viewport": "1440x960",
+        "locale": "en",
+        "artifact": "P01-required-fields.png",
+        "noDraftCreated": true
+      },
+      "status": "PASS",
+      "durationMs": 13864,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU19-01",
+      "role": "guest",
+      "route": "/request-website",
+      "expected": "At 375px the intake control stays reachable and the Telugu toggle updates visible copy.",
+      "startedAt": "2026-12-22T14:08:13.642Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "viewport": "375x812",
+        "locale": "te",
+        "artifact": "V01-V03-intake-telugu.png"
+      },
+      "status": "PASS",
+      "durationMs": 2406,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU18-save-failure",
+      "runId": "AU-20261222-a01",
+      "phase": "after",
+      "route": "/request-website",
+      "role": "logged-out",
+      "expected": "A failed save keeps the user at the current step with the input and an actionable error.",
+      "startedAt": "2026-12-22T14:01:42.726Z",
+      "source": "tests/e2e/onboarding/save-recovery.mjs",
+      "actual": {
+        "interceptedSaves": 1,
+        "responseStatus": 503,
+        "forwardedWrites": 0,
+        "stayedAtContactStep": true,
+        "movedToBusinessStep": false,
+        "inputPreserved": true
+      },
+      "status": "FIXED_RETESTED",
+      "artifact": "save-recovery-after.json"
+    },
+    {
+      "id": "AU01-admin-catalog",
+      "role": "admin",
+      "route": "/api/admin/onboarding/catalog",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:35.146Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 314,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-coupons",
+      "role": "admin",
+      "route": "/api/admin/onboarding/coupons",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:37.097Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 494,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-disclosures",
+      "role": "admin",
+      "route": "/api/admin/onboarding/disclosures",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:39.037Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 241,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/disclosures",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-document-templates",
+      "role": "admin",
+      "route": "/api/admin/onboarding/document-templates",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:40.340Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 293,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/document-templates",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-documents",
+      "role": "admin",
+      "route": "/api/admin/onboarding/documents",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:42.086Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 391,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/documents",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-payment-config",
+      "role": "admin",
+      "route": "/api/admin/onboarding/payment-config",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:43.814Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 316,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payment-config",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-payments",
+      "role": "admin",
+      "route": "/api/admin/onboarding/payments",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:45.609Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 255,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payments",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-pricing",
+      "role": "admin",
+      "route": "/api/admin/onboarding/pricing",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:47.929Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 332,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-projects",
+      "role": "admin",
+      "route": "/api/admin/onboarding/projects",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:49.861Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 388,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/projects",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-questionnaires",
+      "role": "admin",
+      "route": "/api/admin/onboarding/questionnaires",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:51.838Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 388,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-quotes",
+      "role": "admin",
+      "route": "/api/admin/onboarding/quotes",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:53.745Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 312,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/quotes",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-taxonomy",
+      "role": "admin",
+      "route": "/api/admin/onboarding/taxonomy",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:55.655Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 300,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-uat",
+      "role": "admin",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:56.077Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 128,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU03-01",
+      "role": "admin",
+      "route": "/api/admin/onboarding/taxonomy",
+      "expected": "Create and read back an isolated draft category and type with blank optional descriptions.",
+      "startedAt": "2026-12-22T14:08:16.048Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "categoryId": "6b2a84506f418e6d31984149",
+        "typeId": "6b2a84506f418e6d3198414b"
+      },
+      "status": "PASS",
+      "durationMs": 946,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 409,
+          "code": "CONFLICT"
+        },
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU03-02",
+      "role": "admin / guest",
+      "route": "/api/onboarding/schema",
+      "expected": "Public schema is hidden until both synthetic taxonomy records are published.",
+      "startedAt": "2026-12-22T14:08:16.994Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "matchedPublishedType": true
+      },
+      "status": "PASS",
+      "durationMs": 1008,
+      "http": [
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 404,
+          "code": "NOT_FOUND"
+        },
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 404,
+          "code": "NOT_FOUND"
+        },
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU04-01",
+      "role": "admin / guest",
+      "route": "/api/admin/onboarding/questionnaires",
+      "expected": "Draft is private, invalid graph rejected, and published synthetic questionnaire resolves.",
+      "startedAt": "2026-12-22T14:08:18.002Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "id": "6b2a84526f418e6d31984150",
+        "versionNumber": 1
+      },
+      "status": "PASS",
+      "durationMs": 818,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "POST",
+          "status": 400,
+          "code": "INVALID_RULE"
+        },
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU05-01",
+      "role": "admin",
+      "route": "/admin/development/onboarding",
+      "expected": "Create a bilingual Home Page fixture through the real editor and reload the persisted draft.",
+      "startedAt": "2026-12-22T14:08:18.820Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "id": "6b2a845c6f418e6d31984159",
+        "key": "au-20261222-a01_home",
+        "responseStatus": 201,
+        "artifact": "A06-catalog-draft.png"
+      },
+      "status": "PASS",
+      "durationMs": 12289,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU05-02",
+      "role": "admin / guest",
+      "route": "/api/admin/onboarding/catalog",
+      "expected": "Reject duplicate and unknown dependency, preserve data, publish the fixture and a matching snapshot.",
+      "startedAt": "2026-12-22T14:08:31.109Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "snapshotVersion": 1,
+        "snapshotId": "6b2a845f6f418e6d3198415d",
+        "publicFeatureVisible": true
+      },
+      "status": "PASS",
+      "durationMs": 1028,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 409,
+          "code": "CONFLICT"
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        {
+          "route": "/api/onboarding/catalog",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/catalog",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU10-01",
+      "role": "admin / guest",
+      "route": "/api/onboarding/quote-preview",
+      "expected": "Fixed paise and percentage discount reconcile and the public response contains no rate details.",
+      "startedAt": "2026-12-22T14:08:32.137Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "subtotalPaise": 120000,
+        "discountPaise": 12000,
+        "expectedTotalPaise": 108000,
+        "redacted": true,
+        "noCouponReservation": true
+      },
+      "status": "PASS",
+      "durationMs": 4354,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "POST",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "POST",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/quote-preview",
+          "method": "POST",
+          "status": 400,
+          "code": "COUPON_INVALID"
+        },
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/quote-preview",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU07-01",
+      "role": "guest A / guest B",
+      "route": "/api/onboarding/drafts",
+      "expected": "Separate cookies, owned draft persistence, stale revision and foreign requests rejected with no mutation.",
+      "startedAt": "2026-12-22T14:08:36.492Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "id": "6b2a84646f418e6d31984168",
+        "revised": true,
+        "isolatedCookie": true,
+        "ownerReloadPreserved": true
+      },
+      "status": "PASS",
+      "durationMs": 6808,
+      "http": [
+        {
+          "route": "/api/onboarding/drafts",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/drafts/6b2a84646f418e6d31984168",
+          "method": "PATCH",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/drafts/6b2a84646f418e6d31984168",
+          "method": "PATCH",
+          "status": 409,
+          "code": "DRAFT_STALE"
+        },
+        {
+          "route": "/api/onboarding/drafts/6b2a84646f418e6d31984168",
+          "method": "GET",
+          "status": 403,
+          "code": "FORBIDDEN"
+        },
+        {
+          "route": "/api/onboarding/drafts/6b2a84646f418e6d31984168",
+          "method": "PATCH",
+          "status": 403,
+          "code": "FORBIDDEN"
+        },
+        {
+          "route": "/api/onboarding/drafts/6b2a84646f418e6d31984168",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU08-client-a",
+      "role": "client-a",
+      "route": "/client-portal/login",
+      "expected": "Register and verify over the local test sink, sign in normally, and read own portal.",
+      "startedAt": "2026-12-22T14:08:43.311Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "verified": true,
+        "portalOpened": true,
+        "adminDenied": true
+      },
+      "status": "PASS",
+      "durationMs": 34411,
+      "http": [
+        {
+          "route": "/api/onboarding/auth/register",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/auth/verify-email",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/portal",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU08-client-b",
+      "role": "client-b",
+      "route": "/client-portal/login",
+      "expected": "Register and verify over the local test sink, sign in normally, and read own portal.",
+      "startedAt": "2026-12-22T14:09:17.722Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "verified": true,
+        "portalOpened": true,
+        "adminDenied": true
+      },
+      "status": "PASS",
+      "durationMs": 6435,
+      "http": [
+        {
+          "route": "/api/onboarding/auth/register",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/auth/verify-email",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/portal",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU08-client-empty",
+      "role": "client-empty",
+      "route": "/client-portal/login",
+      "expected": "Register and verify over the local test sink, sign in normally, and read own portal.",
+      "startedAt": "2026-12-22T14:09:24.157Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "verified": true,
+        "portalOpened": true,
+        "adminDenied": true
+      },
+      "status": "PASS",
+      "durationMs": 6268,
+      "http": [
+        {
+          "route": "/api/onboarding/auth/register",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/auth/verify-email",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/portal",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU02-02",
+      "role": "admin",
+      "route": "/admin/development/onboarding/uat",
+      "expected": "The scoped lab shows the connected database, verification checklist, and local sink without displaying a test password.",
+      "startedAt": "2026-12-22T14:09:30.425Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "artifact": "AU02-lab-isolation.png"
+      },
+      "status": "PASS",
+      "durationMs": 10871,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-root",
+      "role": "logged-out",
+      "route": "/",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:09:41.531Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN"
+      },
+      "status": "PASS",
+      "durationMs": 10089,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-portfolio",
+      "role": "logged-out",
+      "route": "/portfolio",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:09:51.620Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30005,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-video-editor",
+      "role": "logged-out",
+      "route": "/video-editor",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:10:21.625Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30003,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-video-editor-client-portal-login",
+      "role": "logged-out",
+      "route": "/video-editor/client-portal/login",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:10:51.629Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30077,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-request-website",
+      "role": "logged-out",
+      "route": "/request-website",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:11:21.706Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30157,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-portfolio-request-website",
+      "role": "logged-out",
+      "route": "/portfolio/request-website",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:11:51.863Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30248,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-request-website-legacy",
+      "role": "logged-out",
+      "route": "/request-website/legacy",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:12:22.126Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30048,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-client-portal-login",
+      "role": "logged-out",
+      "route": "/client-portal/login",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:12:52.174Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30072,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU02-checklist",
+      "role": "admin",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "A run-scoped checklist entry persists and an unknown run has no reset authority.",
+      "startedAt": "2026-12-22T14:23:25.459Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "unknownRun": {
+          "method": "POST",
+          "status": 404,
+          "code": "NOT_FOUND"
+        },
+        "runChecklistPersisted": true,
+        "noResetExecuted": true
+      },
+      "status": "PASS",
+      "durationMs": 398,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "POST",
+          "status": 404,
+          "code": "NOT_FOUND"
+        },
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU21-rollback",
+      "role": "test-owned database session",
+      "route": "MongoDB replica-set transaction",
+      "expected": "An intentionally aborted write never becomes visible.",
+      "startedAt": "2026-12-22T14:23:25.857Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "rollbackObserved": true,
+        "committedSentinels": 0
+      },
+      "status": "PASS",
+      "durationMs": 156,
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU12-test-configuration",
+      "role": "admin",
+      "route": "/api/admin/onboarding/payment-config",
+      "expected": "Store only a synthetic placeholder without a QR or account.",
+      "startedAt": "2026-12-22T14:23:26.013Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "id": "6b2a87e279d5468b1d216f1a",
+        "active": true,
+        "testOnly": true,
+        "qrAsset": false
+      },
+      "status": "PASS",
+      "durationMs": 4789,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payment-config",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/payment-config",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU05-edit-archive",
+      "role": "admin / guest",
+      "route": "/api/admin/onboarding/catalog",
+      "expected": "Edit a separate dependent draft, publish and archive it, and preserve the earlier snapshot.",
+      "startedAt": "2026-12-22T14:23:30.802Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "edited": "6b2a87e579d5468b1d216f1f",
+        "publicAfterArchive": false,
+        "publishedHistoryPreserved": true
+      },
+      "status": "PASS",
+      "durationMs": 5226,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/catalog",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "BI01-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:23:36.028Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "format": "CSV",
+        "fixture": "AU-20261222-a01-questionnaire.csv",
+        "previewWriteCount": 0,
+        "committed": {
+          "createdQuestionnaireVersion": 2,
+          "questionsImported": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 3723,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "BI02-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:23:39.751Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "format": "CSV",
+        "fixture": "AU-20261222-a01-taxonomy.csv",
+        "previewWriteCount": 0,
+        "committed": {
+          "createdCategories": 1,
+          "createdTypes": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 490,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "BI03-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:23:40.241Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "format": "CSV",
+        "fixture": "AU-20261222-a01-catalog.csv",
+        "previewWriteCount": 0,
+        "committed": {
+          "createdFeatures": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 675,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "BI04-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:23:40.916Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "format": "CSV",
+        "fixture": "AU-20261222-a01-pricing.csv",
+        "previewWriteCount": 0,
+        "committed": {
+          "createdDraftPricingRules": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 364,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "BI03-UI",
+      "role": "admin",
+      "route": "/admin/development/onboarding",
+      "expected": "Download the current catalog sample and preview a synthetic CSV through the real file control without writes.",
+      "startedAt": "2026-12-22T14:23:41.280Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 47480,
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU06-02",
+      "role": "verified client A",
+      "route": "/request-website",
+      "expected": "Complete the real intake through submission and verify the saved request record.",
+      "startedAt": "2026-12-22T14:24:28.760Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 34865,
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU20-local-build",
+      "runId": "AU-20261222-a01",
+      "startedAt": "2026-12-22T14:18:54.379Z",
+      "database": "portfolio_uat_autonomous",
+      "productionDeployment": false,
+      "featureEnabledInBuiltApp": false,
+      "command": "next build --webpack",
+      "lines": [
+        "Creating an optimized production build ...",
+        "✓ Compiled successfully in 48s",
+        "Generating static pages using 11 workers (0/50) ...",
+        "Generating static pages using 11 workers (12/50)",
+        "Generating static pages using 11 workers (24/50)",
+        "Generating static pages using 11 workers (37/50)",
+        "✓ Generating static pages using 11 workers (50/50) in 5.7s"
+      ],
+      "exitCode": 0,
+      "durationMs": 106821,
+      "smoke": {
+        "status": 200,
+        "legacyVisible": true
+      },
+      "status": "PASS",
+      "artifact": "local-build.json"
+    },
+    {
+      "id": "AU06-guest-browser-start",
+      "role": "guest A",
+      "route": "/request-website",
+      "expected": "Start the request in the real guest form and persist a synthetic draft before sign-in.",
+      "startedAt": "2026-12-22T14:22:00.477Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "draftId": "6b2a879479d5468b1d216f02",
+        "responseStatus": 201,
+        "artifact": "P02-guest-start.png"
+      },
+      "status": "PASS",
+      "durationMs": 12704,
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU08-workflow-client-a",
+      "role": "client-a",
+      "route": "/client-portal/login",
+      "expected": "Sign in a new synthetic workflow client using actual local registration and verification.",
+      "startedAt": "2026-12-22T14:22:13.181Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 40036,
+      "http": [
+        {
+          "route": "/api/onboarding/auth/register",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/auth/verify-email",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU08-workflow-client-b",
+      "role": "client-b",
+      "route": "/client-portal/login",
+      "expected": "Sign in a new synthetic workflow client using actual local registration and verification.",
+      "startedAt": "2026-12-22T14:22:53.217Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 32235,
+      "http": [
+        {
+          "route": "/api/onboarding/auth/register",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/auth/verify-email",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU11-api-precondition",
+      "role": "verified client A",
+      "route": "/api/onboarding/requests/[id]/submit",
+      "expected": "Independently exercise authorized request submission over the real API for downstream tests.",
+      "startedAt": "2026-12-22T14:25:03.625Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30316,
+      "http": [
+        {
+          "route": "/api/onboarding/drafts",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU20-built-portfolio",
+      "route": "/portfolio",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:13.634Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 858,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-video-editor",
+      "route": "/video-editor",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:14.492Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 1216,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-video-editor-client-portal-login",
+      "route": "/video-editor/client-portal/login",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:15.709Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 1493,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-request-website",
+      "route": "/request-website",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:17.202Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 894,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-portfolio-request-website",
+      "route": "/portfolio/request-website",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:18.098Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 1342,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-request-website-legacy",
+      "route": "/request-website/legacy",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:19.440Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 684,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-client-portal-login",
+      "route": "/client-portal/login",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:20.124Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 951,
+      "artifact": "compatibility-retest.json"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "AU00-ENVIRONMENT",
+      "action": "Check approved database",
+      "expected": "An empty, explicitly approved namespace",
+      "actual": {
+        "database": "portfolio_uat_autonomous",
+        "collectionCount": 0,
+        "replicaSet": true
+      },
+      "status": "PASS",
+      "observedAt": "2026-12-22T13:43:41.856Z",
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU02-01",
+      "role": "admin",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "Authenticate normally and verify server DB, flags and local adapters.",
+      "startedAt": "2026-12-22T13:44:13.170Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 27431,
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-catalog",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/catalog",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:44:40.601Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 7874,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-coupons",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/coupons",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:44:48.475Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 7142,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-disclosures",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/disclosures",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:44:55.617Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 16594,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/disclosures",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-document-templates",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/document-templates",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:45:12.211Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 7131,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/document-templates",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-documents",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/documents",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:45:19.342Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 6909,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/documents",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-payment-config",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/payment-config",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:45:26.251Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 24009,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payment-config",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-payments",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/payments",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:45:50.261Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 10356,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payments",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-pricing",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/pricing",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:46:00.617Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 5254,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-projects",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/projects",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:46:05.871Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 5893,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/projects",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-questionnaires",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/questionnaires",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:46:11.764Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 4930,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-quotes",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/quotes",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:46:16.694Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 5181,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/quotes",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-taxonomy",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/taxonomy",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:46:21.875Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 4057,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-public-uat",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T13:46:25.932Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 6571,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "BI00-access",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/import",
+      "expected": "A regular import request is denied without an admin session.",
+      "startedAt": "2026-12-22T13:46:32.503Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "POST",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 7359,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU01-asset",
+      "role": "logged-out",
+      "route": "/placeholder-profile.svg",
+      "expected": "The fallback image returns SVG without redirect.",
+      "startedAt": "2026-12-22T13:46:39.862Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      "status": "PASS",
+      "durationMs": 521,
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU04-unknown-type",
+      "role": "guest",
+      "route": "/api/onboarding/schema",
+      "expected": "Malformed type is HTTP 400 and an unknown valid ID is HTTP 404.",
+      "startedAt": "2026-12-22T13:46:40.383Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "malformed": {
+          "method": "GET",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        "unknown": {
+          "method": "GET",
+          "status": 404,
+          "code": "NOT_FOUND"
+        }
+      },
+      "status": "PASS",
+      "durationMs": 3311,
+      "http": [
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 404,
+          "code": "NOT_FOUND"
+        }
+      ],
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU06-01",
+      "role": "guest",
+      "route": "/request-website",
+      "expected": "Step 1 renders and an empty Continue shows validation, without a draft write.",
+      "startedAt": "2026-12-22T13:46:44.075Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30097,
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU19-01",
+      "role": "guest",
+      "route": "/request-website",
+      "expected": "At 375px the intake control stays reachable and the Telugu toggle updates visible copy.",
+      "startedAt": "2026-12-22T13:47:14.172Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "viewport": "375x812",
+        "locale": "te",
+        "artifact": "V01-V03-intake-telugu.png"
+      },
+      "status": "PASS",
+      "durationMs": 18705,
+      "artifact": "live-cases.json"
+    },
+    {
+      "id": "AU00-ENVIRONMENT",
+      "action": "Start isolated UAT",
+      "expected": "App and fixture runtime prerequisites pass",
+      "actual": {
+        "reason": "ERR_ASSERTION",
+        "message": "Resume requires empty settings."
+      },
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "observedAt": "2026-12-22T13:57:40.311Z",
+      "artifact": "live-cases-retest.json"
+    },
+    {
+      "id": "AU18-save-failure",
+      "runId": "AU-20261222-a01",
+      "phase": "before",
+      "route": "/request-website",
+      "role": "logged-out",
+      "expected": "A failed save keeps the user at the current step with the input and an actionable error.",
+      "startedAt": "2026-12-22T13:58:49.667Z",
+      "source": "tests/e2e/onboarding/save-recovery.mjs",
+      "actual": {
+        "interceptedSaves": 1,
+        "responseStatus": 503,
+        "forwardedWrites": 0,
+        "stayedAtContactStep": false,
+        "movedToBusinessStep": true
+      },
+      "status": "FAIL",
+      "artifact": "save-recovery-before.json"
+    },
+    {
+      "id": "AU00-ENVIRONMENT",
+      "action": "Start isolated UAT",
+      "expected": "App and fixture runtime prerequisites pass",
+      "actual": {
+        "reason": "ERR_ASSERTION",
+        "message": "Only the default settings initialized during this run may be present at resume."
+      },
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "observedAt": "2026-12-22T14:00:52.729Z",
+      "artifact": "live-cases-retest-1797948047899.json"
+    },
+    {
+      "id": "AU18-save-failure",
+      "runId": "AU-20261222-a01",
+      "phase": "after",
+      "route": "/request-website",
+      "role": "logged-out",
+      "expected": "A failed save keeps the user at the current step with the input and an actionable error.",
+      "startedAt": "2026-12-22T14:01:42.726Z",
+      "source": "tests/e2e/onboarding/save-recovery.mjs",
+      "actual": {
+        "interceptedSaves": 1,
+        "responseStatus": 503,
+        "forwardedWrites": 0,
+        "stayedAtContactStep": true,
+        "movedToBusinessStep": false,
+        "inputPreserved": true
+      },
+      "status": "PASS",
+      "artifact": "save-recovery-after.json"
+    },
+    {
+      "id": "AU00-ENVIRONMENT",
+      "action": "Start isolated UAT",
+      "expected": "App and fixture runtime prerequisites pass",
+      "actual": {
+        "reason": "ERR_ASSERTION",
+        "message": "Only the default settings initialized during this run may be present at resume."
+      },
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "observedAt": "2026-12-22T14:02:02.296Z",
+      "artifact": "live-cases-retest-1797948117117.json"
+    },
+    {
+      "id": "AU00-ENVIRONMENT",
+      "action": "Check approved database",
+      "expected": "The approved empty namespace or its failed bootstrap",
+      "actual": {
+        "database": "portfolio_uat_autonomous",
+        "collectionCount": 66,
+        "replicaSet": true,
+        "resume": true
+      },
+      "status": "PASS",
+      "observedAt": "2026-12-22T14:06:50.415Z",
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU02-01",
+      "role": "admin",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "Authenticate normally and verify server DB, flags and local adapters.",
+      "startedAt": "2026-12-22T14:07:07.259Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "database": "portfolio_uat_autonomous",
+        "storage": "local-private-disk",
+        "notification": "local-test-sink",
+        "production": false
+      },
+      "status": "PASS",
+      "durationMs": 23905,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-catalog",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/catalog",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:31.164Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 3981,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-catalog",
+      "role": "admin",
+      "route": "/api/admin/onboarding/catalog",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:35.146Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 314,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-coupons",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/coupons",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:35.460Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1636,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-coupons",
+      "role": "admin",
+      "route": "/api/admin/onboarding/coupons",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:37.097Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 494,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-disclosures",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/disclosures",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:37.591Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1446,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/disclosures",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-disclosures",
+      "role": "admin",
+      "route": "/api/admin/onboarding/disclosures",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:39.037Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 241,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/disclosures",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-document-templates",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/document-templates",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:39.278Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1062,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/document-templates",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-document-templates",
+      "role": "admin",
+      "route": "/api/admin/onboarding/document-templates",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:40.340Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 293,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/document-templates",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-documents",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/documents",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:40.633Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1453,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/documents",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-documents",
+      "role": "admin",
+      "route": "/api/admin/onboarding/documents",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:42.086Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 391,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/documents",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-payment-config",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/payment-config",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:42.478Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1336,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payment-config",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-payment-config",
+      "role": "admin",
+      "route": "/api/admin/onboarding/payment-config",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:43.814Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 316,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payment-config",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-payments",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/payments",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:44.130Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1479,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payments",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-payments",
+      "role": "admin",
+      "route": "/api/admin/onboarding/payments",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:45.609Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 255,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payments",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-pricing",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/pricing",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:45.864Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 2065,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-pricing",
+      "role": "admin",
+      "route": "/api/admin/onboarding/pricing",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:47.929Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 332,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-projects",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/projects",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:48.261Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1600,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/projects",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-projects",
+      "role": "admin",
+      "route": "/api/admin/onboarding/projects",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:49.861Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 388,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/projects",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-questionnaires",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/questionnaires",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:50.249Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1589,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-questionnaires",
+      "role": "admin",
+      "route": "/api/admin/onboarding/questionnaires",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:51.838Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 388,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-quotes",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/quotes",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:52.226Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1519,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/quotes",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-quotes",
+      "role": "admin",
+      "route": "/api/admin/onboarding/quotes",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:53.745Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 312,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/quotes",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-taxonomy",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/taxonomy",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:54.057Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1598,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-taxonomy",
+      "role": "admin",
+      "route": "/api/admin/onboarding/taxonomy",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:55.655Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 300,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-public-uat",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "HTTP 401 with an authorization error.",
+      "startedAt": "2026-12-22T14:07:55.955Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 122,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-admin-uat",
+      "role": "admin",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "The authenticated app returns a success envelope.",
+      "startedAt": "2026-12-22T14:07:56.077Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "GET",
+        "status": 200
+      },
+      "status": "PASS",
+      "durationMs": 128,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "BI00-access",
+      "role": "logged-out",
+      "route": "/api/admin/onboarding/import",
+      "expected": "A regular import request is denied without an admin session.",
+      "startedAt": "2026-12-22T14:07:56.205Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "method": "POST",
+        "status": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "status": "PASS",
+      "durationMs": 1421,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU01-asset",
+      "role": "logged-out",
+      "route": "/placeholder-profile.svg",
+      "expected": "The fallback image returns SVG without redirect.",
+      "startedAt": "2026-12-22T14:07:57.626Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "status": 200,
+        "contentType": "image/svg+xml"
+      },
+      "status": "PASS",
+      "durationMs": 26,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU04-unknown-type",
+      "role": "guest",
+      "route": "/api/onboarding/schema",
+      "expected": "Malformed type is HTTP 400 and an unknown valid ID is HTTP 404.",
+      "startedAt": "2026-12-22T14:07:57.653Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "malformed": {
+          "method": "GET",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        "unknown": {
+          "method": "GET",
+          "status": 404,
+          "code": "NOT_FOUND"
+        }
+      },
+      "status": "PASS",
+      "durationMs": 1927,
+      "http": [
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 404,
+          "code": "NOT_FOUND"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU06-01",
+      "role": "guest",
+      "route": "/request-website",
+      "expected": "Step 1 renders and an empty Continue shows validation, without a draft write.",
+      "startedAt": "2026-12-22T14:07:59.777Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "viewport": "1440x960",
+        "locale": "en",
+        "artifact": "P01-required-fields.png",
+        "noDraftCreated": true
+      },
+      "status": "PASS",
+      "durationMs": 13864,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU19-01",
+      "role": "guest",
+      "route": "/request-website",
+      "expected": "At 375px the intake control stays reachable and the Telugu toggle updates visible copy.",
+      "startedAt": "2026-12-22T14:08:13.642Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "viewport": "375x812",
+        "locale": "te",
+        "artifact": "V01-V03-intake-telugu.png"
+      },
+      "status": "PASS",
+      "durationMs": 2406,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU03-01",
+      "role": "admin",
+      "route": "/api/admin/onboarding/taxonomy",
+      "expected": "Create and read back an isolated draft category and type with blank optional descriptions.",
+      "startedAt": "2026-12-22T14:08:16.048Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "categoryId": "6b2a84506f418e6d31984149",
+        "typeId": "6b2a84506f418e6d3198414b"
+      },
+      "status": "PASS",
+      "durationMs": 946,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 409,
+          "code": "CONFLICT"
+        },
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU03-02",
+      "role": "admin / guest",
+      "route": "/api/onboarding/schema",
+      "expected": "Public schema is hidden until both synthetic taxonomy records are published.",
+      "startedAt": "2026-12-22T14:08:16.994Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "matchedPublishedType": true
+      },
+      "status": "PASS",
+      "durationMs": 1008,
+      "http": [
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 404,
+          "code": "NOT_FOUND"
+        },
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 404,
+          "code": "NOT_FOUND"
+        },
+        {
+          "route": "/api/admin/onboarding/taxonomy",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU04-01",
+      "role": "admin / guest",
+      "route": "/api/admin/onboarding/questionnaires",
+      "expected": "Draft is private, invalid graph rejected, and published synthetic questionnaire resolves.",
+      "startedAt": "2026-12-22T14:08:18.002Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "id": "6b2a84526f418e6d31984150",
+        "versionNumber": 1
+      },
+      "status": "PASS",
+      "durationMs": 818,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "POST",
+          "status": 400,
+          "code": "INVALID_RULE"
+        },
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/questionnaires",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/schema",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU05-01",
+      "role": "admin",
+      "route": "/admin/development/onboarding",
+      "expected": "Create a bilingual Home Page fixture through the real editor and reload the persisted draft.",
+      "startedAt": "2026-12-22T14:08:18.820Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "id": "6b2a845c6f418e6d31984159",
+        "key": "au-20261222-a01_home",
+        "responseStatus": 201,
+        "artifact": "A06-catalog-draft.png"
+      },
+      "status": "PASS",
+      "durationMs": 12289,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU05-02",
+      "role": "admin / guest",
+      "route": "/api/admin/onboarding/catalog",
+      "expected": "Reject duplicate and unknown dependency, preserve data, publish the fixture and a matching snapshot.",
+      "startedAt": "2026-12-22T14:08:31.109Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "snapshotVersion": 1,
+        "snapshotId": "6b2a845f6f418e6d3198415d",
+        "publicFeatureVisible": true
+      },
+      "status": "PASS",
+      "durationMs": 1028,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 409,
+          "code": "CONFLICT"
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        {
+          "route": "/api/onboarding/catalog",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/catalog",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU10-01",
+      "role": "admin / guest",
+      "route": "/api/onboarding/quote-preview",
+      "expected": "Fixed paise and percentage discount reconcile and the public response contains no rate details.",
+      "startedAt": "2026-12-22T14:08:32.137Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "subtotalPaise": 120000,
+        "discountPaise": 12000,
+        "expectedTotalPaise": 108000,
+        "redacted": true,
+        "noCouponReservation": true
+      },
+      "status": "PASS",
+      "durationMs": 4354,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "POST",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/pricing",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "POST",
+          "status": 400,
+          "code": "VALIDATION_ERROR"
+        },
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/quote-preview",
+          "method": "POST",
+          "status": 400,
+          "code": "COUPON_INVALID"
+        },
+        {
+          "route": "/api/admin/onboarding/coupons",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/quote-preview",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU07-01",
+      "role": "guest A / guest B",
+      "route": "/api/onboarding/drafts",
+      "expected": "Separate cookies, owned draft persistence, stale revision and foreign requests rejected with no mutation.",
+      "startedAt": "2026-12-22T14:08:36.492Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "id": "6b2a84646f418e6d31984168",
+        "revised": true,
+        "isolatedCookie": true,
+        "ownerReloadPreserved": true
+      },
+      "status": "PASS",
+      "durationMs": 6808,
+      "http": [
+        {
+          "route": "/api/onboarding/drafts",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/drafts/6b2a84646f418e6d31984168",
+          "method": "PATCH",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/drafts/6b2a84646f418e6d31984168",
+          "method": "PATCH",
+          "status": 409,
+          "code": "DRAFT_STALE"
+        },
+        {
+          "route": "/api/onboarding/drafts/6b2a84646f418e6d31984168",
+          "method": "GET",
+          "status": 403,
+          "code": "FORBIDDEN"
+        },
+        {
+          "route": "/api/onboarding/drafts/6b2a84646f418e6d31984168",
+          "method": "PATCH",
+          "status": 403,
+          "code": "FORBIDDEN"
+        },
+        {
+          "route": "/api/onboarding/drafts/6b2a84646f418e6d31984168",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU08-client-a",
+      "role": "client-a",
+      "route": "/client-portal/login",
+      "expected": "Register and verify over the local test sink, sign in normally, and read own portal.",
+      "startedAt": "2026-12-22T14:08:43.311Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "verified": true,
+        "portalOpened": true,
+        "adminDenied": true
+      },
+      "status": "PASS",
+      "durationMs": 34411,
+      "http": [
+        {
+          "route": "/api/onboarding/auth/register",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/auth/verify-email",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/portal",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU08-client-b",
+      "role": "client-b",
+      "route": "/client-portal/login",
+      "expected": "Register and verify over the local test sink, sign in normally, and read own portal.",
+      "startedAt": "2026-12-22T14:09:17.722Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "verified": true,
+        "portalOpened": true,
+        "adminDenied": true
+      },
+      "status": "PASS",
+      "durationMs": 6435,
+      "http": [
+        {
+          "route": "/api/onboarding/auth/register",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/auth/verify-email",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/portal",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU08-client-empty",
+      "role": "client-empty",
+      "route": "/client-portal/login",
+      "expected": "Register and verify over the local test sink, sign in normally, and read own portal.",
+      "startedAt": "2026-12-22T14:09:24.157Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "verified": true,
+        "portalOpened": true,
+        "adminDenied": true
+      },
+      "status": "PASS",
+      "durationMs": 6268,
+      "http": [
+        {
+          "route": "/api/onboarding/auth/register",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/auth/verify-email",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/portal",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "GET",
+          "status": 401,
+          "code": "UNAUTHORIZED"
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU02-02",
+      "role": "admin",
+      "route": "/admin/development/onboarding/uat",
+      "expected": "The scoped lab shows the connected database, verification checklist, and local sink without displaying a test password.",
+      "startedAt": "2026-12-22T14:09:30.425Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "artifact": "AU02-lab-isolation.png"
+      },
+      "status": "PASS",
+      "durationMs": 10871,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-root",
+      "role": "logged-out",
+      "route": "/",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:09:41.531Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN"
+      },
+      "status": "PASS",
+      "durationMs": 10089,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-portfolio",
+      "role": "logged-out",
+      "route": "/portfolio",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:09:51.620Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30005,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-video-editor",
+      "role": "logged-out",
+      "route": "/video-editor",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:10:21.625Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30003,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-video-editor-client-portal-login",
+      "role": "logged-out",
+      "route": "/video-editor/client-portal/login",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:10:51.629Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30077,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-request-website",
+      "role": "logged-out",
+      "route": "/request-website",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:11:21.706Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30157,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-portfolio-request-website",
+      "role": "logged-out",
+      "route": "/portfolio/request-website",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:11:51.863Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30248,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-request-website-legacy",
+      "role": "logged-out",
+      "route": "/request-website/legacy",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:12:22.126Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30048,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-client-portal-login",
+      "role": "logged-out",
+      "route": "/client-portal/login",
+      "expected": "Public URL loads the real page without redirect to a different origin or a fatal browser error.",
+      "startedAt": "2026-12-22T14:12:52.174Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30072,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU02-checklist",
+      "role": "admin",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "A run-scoped checklist entry persists and an unknown run has no reset authority.",
+      "startedAt": "2026-12-22T14:13:22.477Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30046,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU21-rollback",
+      "role": "test-owned database session",
+      "route": "MongoDB replica-set transaction",
+      "expected": "An intentionally aborted write never becomes visible.",
+      "startedAt": "2026-12-22T14:13:52.524Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "rollbackObserved": true,
+        "committedSentinels": 0
+      },
+      "status": "PASS",
+      "durationMs": 208,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU12-test-configuration",
+      "role": "admin",
+      "route": "/api/admin/onboarding/payment-config",
+      "expected": "Store only a synthetic placeholder without a QR or account.",
+      "startedAt": "2026-12-22T14:13:52.732Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30011,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU05-edit-archive",
+      "role": "admin / guest",
+      "route": "/api/admin/onboarding/catalog",
+      "expected": "Edit a separate dependent draft, publish and archive it, and preserve the earlier snapshot.",
+      "startedAt": "2026-12-22T14:14:22.743Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30022,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "BI01-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:14:52.766Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30107,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "BI02-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:15:22.873Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30087,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "BI03-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:15:52.960Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "format": "CSV",
+        "fixture": "AU-20261222-a01-catalog.csv",
+        "previewWriteCount": 0,
+        "committed": {
+          "createdFeatures": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 22283,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "BI04-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:16:15.244Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "format": "CSV",
+        "fixture": "AU-20261222-a01-pricing.csv",
+        "previewWriteCount": 0,
+        "committed": {
+          "createdDraftPricingRules": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 1325,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "BI03-UI",
+      "role": "admin",
+      "route": "/admin/development/onboarding",
+      "expected": "Download the current catalog sample and preview a synthetic CSV through the real file control without writes.",
+      "startedAt": "2026-12-22T14:16:16.569Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "sample": "downloaded-catalog-sample.csv",
+        "artifact": "BI03-catalog-preview.png",
+        "previewWriteCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 2772,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU06-02",
+      "role": "verified client A",
+      "route": "/request-website",
+      "expected": "Complete the real intake through submission and verify the saved request record.",
+      "startedAt": "2026-12-22T14:16:19.341Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 50742,
+      "artifact": "live-cases-retest-1797948405520.json"
+    },
+    {
+      "id": "AU20-local-build",
+      "runId": "AU-20261222-a01",
+      "startedAt": "2026-12-22T14:18:54.379Z",
+      "database": "portfolio_uat_autonomous",
+      "productionDeployment": false,
+      "featureEnabledInBuiltApp": false,
+      "command": "next build --webpack",
+      "lines": [
+        "Creating an optimized production build ...",
+        "✓ Compiled successfully in 48s",
+        "Generating static pages using 11 workers (0/50) ...",
+        "Generating static pages using 11 workers (12/50)",
+        "Generating static pages using 11 workers (24/50)",
+        "Generating static pages using 11 workers (37/50)",
+        "✓ Generating static pages using 11 workers (50/50) in 5.7s"
+      ],
+      "exitCode": 0,
+      "durationMs": 106821,
+      "smoke": {
+        "status": 200,
+        "legacyVisible": true
+      },
+      "status": "PASS",
+      "artifact": "local-build.json"
+    },
+    {
+      "id": "AU00-ENVIRONMENT",
+      "action": "Check approved database",
+      "expected": "The approved empty namespace or its recorded autonomous run",
+      "actual": {
+        "database": "portfolio_uat_autonomous",
+        "collectionCount": 72,
+        "replicaSet": true,
+        "resume": false,
+        "continueRun": true
+      },
+      "status": "PASS",
+      "observedAt": "2026-12-22T14:21:28.780Z",
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU02-01",
+      "role": "admin",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "Authenticate normally and verify server DB, flags and local adapters.",
+      "startedAt": "2026-12-22T14:21:40.537Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "database": "portfolio_uat_autonomous",
+        "storage": "local-private-disk",
+        "notification": "local-test-sink",
+        "production": false
+      },
+      "status": "PASS",
+      "durationMs": 19732,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU06-guest-browser-start",
+      "role": "guest A",
+      "route": "/request-website",
+      "expected": "Start the request in the real guest form and persist a synthetic draft before sign-in.",
+      "startedAt": "2026-12-22T14:22:00.477Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "draftId": "6b2a879479d5468b1d216f02",
+        "responseStatus": 201,
+        "artifact": "P02-guest-start.png"
+      },
+      "status": "PASS",
+      "durationMs": 12704,
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU08-workflow-client-a",
+      "role": "client-a",
+      "route": "/client-portal/login",
+      "expected": "Sign in a new synthetic workflow client using actual local registration and verification.",
+      "startedAt": "2026-12-22T14:22:13.181Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 40036,
+      "http": [
+        {
+          "route": "/api/onboarding/auth/register",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/auth/verify-email",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU08-workflow-client-b",
+      "role": "client-b",
+      "route": "/client-portal/login",
+      "expected": "Sign in a new synthetic workflow client using actual local registration and verification.",
+      "startedAt": "2026-12-22T14:22:53.217Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 32235,
+      "http": [
+        {
+          "route": "/api/onboarding/auth/register",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/onboarding/auth/verify-email",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU02-checklist",
+      "role": "admin",
+      "route": "/api/admin/onboarding/uat",
+      "expected": "A run-scoped checklist entry persists and an unknown run has no reset authority.",
+      "startedAt": "2026-12-22T14:23:25.459Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "unknownRun": {
+          "method": "POST",
+          "status": 404,
+          "code": "NOT_FOUND"
+        },
+        "runChecklistPersisted": true,
+        "noResetExecuted": true
+      },
+      "status": "PASS",
+      "durationMs": 398,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "POST",
+          "status": 404,
+          "code": "NOT_FOUND"
+        },
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/uat",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU21-rollback",
+      "role": "test-owned database session",
+      "route": "MongoDB replica-set transaction",
+      "expected": "An intentionally aborted write never becomes visible.",
+      "startedAt": "2026-12-22T14:23:25.857Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "rollbackObserved": true,
+        "committedSentinels": 0
+      },
+      "status": "PASS",
+      "durationMs": 156,
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU12-test-configuration",
+      "role": "admin",
+      "route": "/api/admin/onboarding/payment-config",
+      "expected": "Store only a synthetic placeholder without a QR or account.",
+      "startedAt": "2026-12-22T14:23:26.013Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "id": "6b2a87e279d5468b1d216f1a",
+        "active": true,
+        "testOnly": true,
+        "qrAsset": false
+      },
+      "status": "PASS",
+      "durationMs": 4789,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/payment-config",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/payment-config",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU05-edit-archive",
+      "role": "admin / guest",
+      "route": "/api/admin/onboarding/catalog",
+      "expected": "Edit a separate dependent draft, publish and archive it, and preserve the earlier snapshot.",
+      "startedAt": "2026-12-22T14:23:30.802Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "edited": "6b2a87e579d5468b1d216f1f",
+        "publicAfterArchive": false,
+        "publishedHistoryPreserved": true
+      },
+      "status": "PASS",
+      "durationMs": 5226,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 201
+        },
+        {
+          "route": "/api/admin/onboarding/catalog",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/onboarding/catalog",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "BI01-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:23:36.028Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "format": "CSV",
+        "fixture": "AU-20261222-a01-questionnaire.csv",
+        "previewWriteCount": 0,
+        "committed": {
+          "createdQuestionnaireVersion": 2,
+          "questionsImported": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 3723,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "BI02-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:23:39.751Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "format": "CSV",
+        "fixture": "AU-20261222-a01-taxonomy.csv",
+        "previewWriteCount": 0,
+        "committed": {
+          "createdCategories": 1,
+          "createdTypes": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 490,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "BI03-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:23:40.241Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "format": "CSV",
+        "fixture": "AU-20261222-a01-catalog.csv",
+        "previewWriteCount": 0,
+        "committed": {
+          "createdFeatures": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 675,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "BI04-CSV",
+      "role": "admin",
+      "route": "/api/admin/onboarding/import",
+      "expected": "Multipart CSV parses without writes, then commits only isolated drafts.",
+      "startedAt": "2026-12-22T14:23:40.916Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "actual": {
+        "format": "CSV",
+        "fixture": "AU-20261222-a01-pricing.csv",
+        "previewWriteCount": 0,
+        "committed": {
+          "createdDraftPricingRules": 1
+        }
+      },
+      "status": "PASS",
+      "durationMs": 364,
+      "http": [
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "route": "/api/admin/onboarding/import",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "BI03-UI",
+      "role": "admin",
+      "route": "/admin/development/onboarding",
+      "expected": "Download the current catalog sample and preview a synthetic CSV through the real file control without writes.",
+      "startedAt": "2026-12-22T14:23:41.280Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 47480,
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU06-02",
+      "role": "verified client A",
+      "route": "/request-website",
+      "expected": "Complete the real intake through submission and verify the saved request record.",
+      "startedAt": "2026-12-22T14:24:28.760Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 34865,
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU11-api-precondition",
+      "role": "verified client A",
+      "route": "/api/onboarding/requests/[id]/submit",
+      "expected": "Independently exercise authorized request submission over the real API for downstream tests.",
+      "startedAt": "2026-12-22T14:25:03.625Z",
+      "source": "tests/e2e/onboarding/onboarding-cases.mjs",
+      "status": "FAIL",
+      "actual": "TimeoutError",
+      "durationMs": 30316,
+      "http": [
+        {
+          "route": "/api/onboarding/drafts",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "artifact": "live-continuation.json"
+    },
+    {
+      "id": "AU20-built-portfolio",
+      "route": "/portfolio",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:13.634Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 858,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-video-editor",
+      "route": "/video-editor",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:14.492Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 1216,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-video-editor-client-portal-login",
+      "route": "/video-editor/client-portal/login",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:15.709Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 1493,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-request-website",
+      "route": "/request-website",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:17.202Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 894,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-portfolio-request-website",
+      "route": "/portfolio/request-website",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:18.098Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 1342,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-request-website-legacy",
+      "route": "/request-website/legacy",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:19.440Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 684,
+      "artifact": "compatibility-retest.json"
+    },
+    {
+      "id": "AU20-built-client-portal-login",
+      "route": "/client-portal/login",
+      "role": "logged-out",
+      "expected": "Built route renders in Chromium with onboarding V2 disabled.",
+      "startedAt": "2026-12-22T14:37:20.124Z",
+      "actual": {
+        "status": 200,
+        "viewport": "1440x960",
+        "locale": "en-IN",
+        "chromium": "159.0.8154.108"
+      },
+      "status": "PASS",
+      "durationMs": 951,
+      "artifact": "compatibility-retest.json"
+    }
+  ],
+  "ownerVisualSignOff": "NOT_RUN"
+}

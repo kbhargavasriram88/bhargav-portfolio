@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bhargav Tech 4.0</string>
+    <string name="title_activity_main">Bhargav Tech 4.0</string>
+    <string name="package_name">com.bhargavtech.portfolio</string>
+    <string name="custom_url_scheme">com.bhargavtech.portfolio</string>
+</resources>
