@@ -1,5 +1,6 @@
 "use server";
 
+import { requireAdmin } from "@/lib/require-admin";
 import dbConnect from "@/lib/mongodb";
 import Project, { IProject } from "@/models/Project";
 import { revalidatePath } from "next/cache";
@@ -7,10 +8,11 @@ import { revalidatePath } from "next/cache";
 export async function getProjects() {
   await dbConnect();
   const projects = await Project.find().sort({ order: 1, createdAt: -1 }).lean();
-  return JSON.parse(JSON.stringify(projects));
+  return JSON.parse(JSON.stringify(projects)) as (Pick<IProject, "title" | "category" | "description" | "technologies" | "imageUrl" | "liveUrl" | "githubUrl" | "featured" | "order"> & { _id: string })[];
 }
 
 export async function createProject(data: Partial<IProject>) {
+  await requireAdmin();
   try {
     await dbConnect();
     await Project.create(data);
@@ -24,6 +26,7 @@ export async function createProject(data: Partial<IProject>) {
 }
 
 export async function updateProject(id: string, data: Partial<IProject>) {
+  await requireAdmin();
   try {
     await dbConnect();
     await Project.findByIdAndUpdate(id, data);
@@ -37,6 +40,7 @@ export async function updateProject(id: string, data: Partial<IProject>) {
 }
 
 export async function deleteProject(id: string) {
+  await requireAdmin();
   try {
     await dbConnect();
     await Project.findByIdAndDelete(id);

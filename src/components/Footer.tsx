@@ -1,72 +1,33 @@
 import Link from "next/link";
-import { Mail, ArrowUp, Phone, MessageSquare } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { BUSINESS_SITE_URL, PORTFOLIO_NAME, type PortfolioSettings } from "@/lib/portfolio-content";
 
-export function Footer() {
+export function Footer({ socials }: { socials: PortfolioSettings["socialLinks"] }) {
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="container mx-auto px-4 md:px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-2 space-y-4">
-            <Link href="/portfolio" className="inline-flex items-center">
-              <span className="text-sm font-semibold tracking-tight text-foreground">
-                Kadali Bhargava Sri Ram
-              </span>
-            </Link>
-            <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-              Building scalable web applications and intelligent digital experiences.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-sm font-medium text-foreground">Quick links</h4>
-            <nav className="flex flex-col space-y-2">
-              <Link href="/portfolio#about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">About</Link>
-              <Link href="/portfolio#projects" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Projects</Link>
-              <Link href="/portfolio#services" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Services</Link>
-              <Link href="/portfolio#contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Contact</Link>
-              <Link href="/" className="text-sm text-primary hover:underline transition-colors">All Portfolios</Link>
-              <Link href="/video-editor" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Video Editor Portfolio</Link>
-              <a href="tel:+918332924488" className="text-xs font-mono text-primary hover:underline flex items-center gap-1.5 pt-1 tabular-nums">
-                <Phone className="w-3.5 h-3.5" strokeWidth={1.5} /> +91 8332924488
-              </a>
-            </nav>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-sm font-medium text-foreground">Connect</h4>
-            <div className="flex items-center space-x-4">
-              <Link href="https://github.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                <FaGithub className="h-4 w-4" />
-                <span className="sr-only">GitHub</span>
-              </Link>
-              <Link href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                <FaLinkedin className="h-4 w-4" />
-                <span className="sr-only">LinkedIn</span>
-              </Link>
-              <Link href="https://wa.me/918332924488" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors" title="WhatsApp: +91 8332924488">
-                <MessageSquare className="h-4 w-4" strokeWidth={1.5} />
-                <span className="sr-only">WhatsApp (+91 8332924488)</span>
-              </Link>
-              <Link href="mailto:k.bhargavasriram88@gmail.com" className="text-muted-foreground hover:text-foreground transition-colors">
-                <Mail className="h-4 w-4" strokeWidth={1.5} />
-                <span className="sr-only">Email</span>
-              </Link>
-            </div>
+    <footer className="border-t border-border bg-background print:hidden">
+      <div className="container mx-auto space-y-6 px-4 py-8 md:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Link href="/" className="text-sm font-semibold tracking-tight">{PORTFOLIO_NAME}</Link>
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+            <Link href="/#projects" className="hover:text-foreground">Projects</Link>
+            <Link href="/resume" className="hover:text-foreground">Resume</Link>
+            <Link href="/#contact" className="hover:text-foreground">Contact</Link>
+          </nav>
+          <div className="flex items-center gap-4 text-muted-foreground">
+            <a href={socials.github} aria-label="GitHub" target="_blank" rel="noreferrer" className="hover:text-foreground"><FaGithub className="size-4" /></a>
+            <a href={socials.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer" className="hover:text-foreground"><FaLinkedin className="size-4" /></a>
+            <a href={"mailto:" + socials.email} aria-label="Email" className="hover:text-foreground"><Mail className="size-4" /></a>
+            <a href="#top" aria-label="Back to top" className="hover:text-foreground"><ArrowUp className="size-4" /></a>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Bhargava Sri Ram. All rights reserved.
-          </p>
-          <Link href="#" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-lg h-8 w-8")}>
-            <ArrowUp className="h-4 w-4" strokeWidth={1.5} />
-            <span className="sr-only">Back to top</span>
-          </Link>
-        </div>
+        <p className="border-t border-border pt-5 text-sm text-muted-foreground">
+          Need a website or digital product for your business?{" "}
+          <a href={BUSINESS_SITE_URL} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current">
+            Visit Bhargav Tech Solutions →
+          </a>
+        </p>
       </div>
     </footer>
   );

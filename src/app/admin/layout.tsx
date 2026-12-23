@@ -4,8 +4,10 @@ import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth";
 import { BhargavWorkspaceShell } from "@/components/admin/BhargavWorkspaceShell";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "Bhargav Workspace | Admin",
+  title: "Portfolio Admin",
   robots: {
     index: false,
     follow: false,
@@ -24,10 +26,5 @@ export default async function AdminLayout({
     redirect("/login");
   }
 
-  return (
-    <>
-      <style>{`#fl-root { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }`}</style>
-      <BhargavWorkspaceShell>{children}</BhargavWorkspaceShell>
-    </>
-  );
+  return <BhargavWorkspaceShell>{children}</BhargavWorkspaceShell>;
 }

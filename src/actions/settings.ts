@@ -1,143 +1,83 @@
 "use server";
 
-import dbConnect from "@/lib/mongodb";
-import Settings, { ISettings } from "@/models/Settings";
 import { revalidatePath } from "next/cache";
+import dbConnect from "@/lib/mongodb";
+import { requireAdmin } from "@/lib/require-admin";
+import { DEFAULT_SETTINGS, externalUrl, PORTFOLIO_NAME, resumeDocumentUrl, type PortfolioSettings } from "@/lib/portfolio-content";
+import Settings from "@/models/Settings";
 
 export async function getSettings() {
   try {
-    await dbConnect();
-    let settings = await Settings.findOne({});
-    
-    // If no settings exist yet, create a default document
-    if (!settings) {
-      settings = await Settings.create({
-        hero: {
-          heading: "BHARGAVA SRI RAM",
-          subheading: "Full-Stack Developer & AI/ML Enthusiast",
-          description: "Building scalable web applications and intelligent digital experiences.",
-          resumeUrl: "#",
-          profileImageUrl: "/placeholder-profile.svg",
-          availableForHire: true
-        },
+    const saved = process.env.MONGODB_URI ? await dbConnect().then(() => Settings.findOne().lean()) : null;
+    const hero = { ...DEFAULT_SETTINGS.hero, ...saved?.hero };
+    const about = { ...DEFAULT_SETTINGS.about, ...saved?.about };
+    const socialLinks = { ...DEFAULT_SETTINGS.socialLinks, ...saved?.socialLinks };
+    const education = about.education?.filter((entry) => entry.title?.trim()) ?? [];
+
+    if (!hero.heading?.trim() || /^(kadali )?bhargava sri ram$/i.test(hero.heading.trim())) {
+      hero.heading = PORTFOLIO_NAME;
+    }
+    hero.subheading = hero.subheading?.trim() || DEFAULT_SETTINGS.hero.subheading;
+    hero.profileImageUrl = resumeDocumentUrl(hero.profileImageUrl || "") || DEFAULT_SETTINGS.hero.profileImageUrl;
+    if (!hero.description?.trim() || hero.description === "Building scalable web applications and intelligent digital experiences.") {
+      hero.description = DEFAULT_SETTINGS.hero.description;
+    }
+
+    const github = externalUrl(socialLinks.github);
+    const linkedin = externalUrl(socialLinks.linkedin);
+    return {
+      success: true as const,
+      data: {
+        hero,
         about: {
-          journey: "Started coding out of curiosity, evolved into a passion. I specialize in full-stack development with a strong focus on modern JavaScript frameworks and scalable backend architectures. Always eager to explore AI/ML integrations.",
-          careerGoals: "My objective is to build impactful products that solve real-world problems. I am looking forward to collaborating with innovative teams, acquiring new skills, and contributing to open-source communities.",
-          education: [
-            { title: "B.Tech CSE AI & ML", status: "Present" },
-            { title: "Intermediate", status: "Completed" },
-            { title: "SSC", status: "Completed" }
-          ]
+          ...about,
+          education: education.length ? education.map(({ title, status }) => ({
+            title: /^B\.Tech CSE AI\s*&\s*ML$/i.test(title.trim()) ? DEFAULT_SETTINGS.about.education[0].title : title,
+            status,
+          })) : DEFAULT_SETTINGS.about.education,
         },
         socialLinks: {
-          github: "https://github.com/kbhargavasriram88",
-          linkedin: "https://linkedin.com",
-          email: "hello@example.com",
-          whatsapp: "https://wa.me/918332924488"
+          github: github && new URL(github).pathname !== "/" ? github : DEFAULT_SETTINGS.socialLinks.github,
+          linkedin: linkedin && new URL(linkedin).pathname !== "/" ? linkedin : DEFAULT_SETTINGS.socialLinks.linkedin,
+          email: socialLinks.email?.replace(/^mailto:/i, "").trim() || DEFAULT_SETTINGS.socialLinks.email,
+          whatsapp: externalUrl(socialLinks.whatsapp) || DEFAULT_SETTINGS.socialLinks.whatsapp,
         },
-        offer: {
-          enabled: false,
-          title: "🔥 Special Offer: 20% Off Web Development Services",
-          description: "Get a custom, high-converting portfolio or business website built in 5 days.",
-          badgeText: "Limited Offer",
-          buttonText: "Claim Offer",
-          buttonLink: "/#contact",
-          discountCode: "DEV20"
-        }
-      });
-    }
-
-    if (settings && !settings.offer) {
-      settings.offer = {
-        enabled: false,
-        title: "🔥 Special Offer: 20% Off Web Development Services",
-        description: "Get a custom, high-converting portfolio or business website built in 5 days.",
-        badgeText: "Limited Offer",
-        buttonText: "Claim Offer",
-        buttonLink: "/#contact",
-        discountCode: "DEV20"
-      };
-    }
-
-    if (settings && !settings.requestForm) {
-      settings.requestForm = {
-        enabled: true,
-        title: "Request a Custom Website",
-        description: "Tell me about your idea, requirements, and budget to get a custom proposal within 24 hours.",
-        badgeText: "Start Your Project",
-        buttonText: "Request a Website",
-        budgetOptions: ["₹5,000 - ₹15,000", "₹15,000 - ₹35,000", "₹35,000 - ₹75,000", "₹75,000+"],
-        timelineOptions: ["Urgent (1-3 Days)", "1-2 Weeks", "3-4 Weeks", "Flexible"]
-      };
-    }
-
-    if (settings && !settings.certificates) {
-      settings.certificates = {
-        enabled: true,
-        title: "Certifications",
-        description: "Continuous learning and professional accreditations."
-      };
-    }
-
-    return { success: true, data: JSON.parse(JSON.stringify(settings)) };
+        certificates: { ...DEFAULT_SETTINGS.certificates, ...saved?.certificates },
+      },
+    };
   } catch (error) {
-    console.error("Failed to fetch settings:", error);
-    return { success: false, error: "Failed to fetch settings" };
+    console.error("Failed to fetch portfolio settings:", error instanceof Error ? error.name : "Unknown error");
+    return { success: false as const, error: "Failed to fetch settings" };
   }
 }
 
-export async function updateSettings(data: Partial<ISettings>) {
+export async function updateSettings({ hero, about, socialLinks, certificates }: PortfolioSettings) {
+  await requireAdmin();
   try {
     await dbConnect();
-    const settings = await Settings.findOne({});
-    
-    if (!settings) {
-      return { success: false, error: "Settings not found" };
-    }
-
-    const updated = await Settings.findByIdAndUpdate(settings._id, data, { new: true });
-    
+    await Settings.findOneAndUpdate({}, { $set: {
+      hero, about, socialLinks,
+      "certificates.enabled": certificates.enabled,
+      "certificates.title": certificates.title,
+      "certificates.description": certificates.description,
+    } }, { upsert: true, runValidators: true });
     revalidatePath("/", "layout");
-    revalidatePath("/admin/settings");
-    revalidatePath("/admin/certificates");
-    
-    return { success: true, data: JSON.parse(JSON.stringify(updated)) };
+    return { success: true };
   } catch (error) {
-    console.error("Failed to update settings:", error);
+    console.error("Failed to update portfolio settings:", error instanceof Error ? error.name : "Unknown error");
     return { success: false, error: "Failed to update settings" };
   }
 }
 
-export async function toggleCertificatesVisibility(enabled?: boolean) {
+export async function toggleCertificatesVisibility(enabled: boolean) {
+  await requireAdmin();
   try {
     await dbConnect();
-    let settings = await Settings.findOne({});
-    if (!settings) {
-      const initRes = await getSettings();
-      if (!initRes.success) return { success: false, error: "Failed to find settings" };
-      settings = await Settings.findOne({});
-    }
-
-    const currentStatus = settings?.certificates?.enabled !== false;
-    const newStatus = typeof enabled === "boolean" ? enabled : !currentStatus;
-
-    if (settings) {
-      settings.certificates = {
-        ...(settings.certificates || {}),
-        enabled: newStatus,
-        title: settings.certificates?.title || "Certifications",
-        description: settings.certificates?.description || "Continuous learning and professional accreditations."
-      };
-      await settings.save();
-    }
-
+    await Settings.findOneAndUpdate({}, { $set: { "certificates.enabled": enabled } }, { upsert: true });
     revalidatePath("/", "layout");
-    revalidatePath("/admin/certificates");
-    revalidatePath("/admin/settings");
-
-    return { success: true, enabled: newStatus };
+    return { success: true, enabled };
   } catch (error) {
-    console.error("Failed to toggle certificates visibility:", error);
-    return { success: false, error: "Failed to toggle certificates visibility" };
+    console.error("Failed to update certificate visibility:", error instanceof Error ? error.name : "Unknown error");
+    return { success: false, error: "Failed to update certificate visibility" };
   }
 }

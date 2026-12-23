@@ -46,16 +46,6 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --color-nr-bg: var(--nr-bg);
-  --color-nr-card: var(--nr-card);
-  --color-nr-primary: var(--nr-primary);
-  --color-nr-dark-green: var(--nr-dark-green);
-  --color-nr-emerald: var(--nr-emerald);
-  --color-nr-text: var(--nr-text);
-  --color-nr-text-secondary: var(--nr-text-secondary);
-  --color-nr-border: var(--nr-border);
-  --color-nr-soft-green: var(--nr-soft-green);
-  --color-nr-input-bg: var(--nr-input-bg);
 }
 
 :root {
@@ -92,18 +82,6 @@
   --sidebar-accent-foreground: #0F172A;
   --sidebar-border: #E2E8F0;
   --sidebar-ring: #059669;
-
-  /* Request Form Tokens (Light) */
-  --nr-bg: #FAFAFA;
-  --nr-card: #FFFFFF;
-  --nr-primary: #059669;
-  --nr-dark-green: #065F46;
-  --nr-emerald: #10B981;
-  --nr-text: #0F172A;
-  --nr-text-secondary: #475569;
-  --nr-border: #E2E8F0;
-  --nr-soft-green: rgba(5, 150, 105, 0.08);
-  --nr-input-bg: #FFFFFF;
 }
 
 .dark {
@@ -139,18 +117,6 @@
   --sidebar-accent-foreground: #F8FAFC;
   --sidebar-border: #1E293B;
   --sidebar-ring: #10B981;
-
-  /* Request Form Tokens (Dark) */
-  --nr-bg: #0B0F17;
-  --nr-card: #111827;
-  --nr-primary: #10B981;
-  --nr-dark-green: #065F46;
-  --nr-emerald: #10B981;
-  --nr-text: #F8FAFC;
-  --nr-text-secondary: #94A3B8;
-  --nr-border: #1E293B;
-  --nr-soft-green: rgba(16, 185, 129, 0.1);
-  --nr-input-bg: #1E293B;
 }
 
 @layer base {

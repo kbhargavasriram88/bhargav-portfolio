@@ -1,18 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["playwright-core", "@sparticuz/chromium"],
+  async redirects() {
+    return [
+      { source: "/portfolio", destination: "/", permanent: true },
+      { source: "/portfolio/certificates", destination: "/certificates", permanent: true },
+      { source: "/admin/development", destination: "/admin", permanent: true },
+    ];
+  },
   images: {
     unoptimized: true,
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**",
-      },
-      {
-        protocol: "http",
-        hostname: "**",
-      },
+      { protocol: "https", hostname: "**" },
+      { protocol: "http", hostname: "**" },
     ],
   },
 };

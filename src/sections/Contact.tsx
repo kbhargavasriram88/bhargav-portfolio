@@ -6,12 +6,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Send, MessageSquare, CheckCircle2, Mail, Phone, MapPin, Copy, Check } from "lucide-react";
+import { Send, CheckCircle2, Mail, Phone, MapPin, Copy, Check } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import Link from "next/link";
+import type { PortfolioSettings } from "@/lib/portfolio-content";
 import { submitContactForm } from "@/actions/contact";
 
 const formSchema = z.object({
@@ -22,21 +22,16 @@ const formSchema = z.object({
 });
 
 interface ContactSectionProps {
-  settings: any;
+  settings: PortfolioSettings;
 }
 
 export function ContactSection({ settings }: ContactSectionProps) {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [copiedField, setCopiedField] = React.useState<"email" | "phone" | null>(null);
 
-  const socials = settings?.socialLinks || {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
-    email: "mailto:k.bhargavasriram88@gmail.com",
-    whatsapp: "https://wa.me/918332924488",
-  };
-  const emailAddress = (socials.email || "k.bhargavasriram88@gmail.com").replace("mailto:", "");
+  const { email: emailAddress, whatsapp } = settings.socialLinks;
   const [isSuccess, setIsSuccess] = React.useState(false);
+  const [submitError, setSubmitError] = React.useState("");
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,18 +43,6 @@ export function ContactSection({ settings }: ContactSectionProps) {
     },
   });
 
-  React.useEffect(() => {
-    const handlePackageSelect = (event: Event) => {
-      const customEvent = event as CustomEvent<{ packageName?: string }>;
-      const pkg = customEvent.detail?.packageName;
-      if (pkg) {
-        form.setValue("subject", `Inquiry: ${pkg}`);
-      }
-    };
-    window.addEventListener("bhargav:select-package", handlePackageSelect);
-    return () => window.removeEventListener("bhargav:select-package", handlePackageSelect);
-  }, [form]);
-
   const handleCopy = (value: string, field: "email" | "phone") => {
     navigator.clipboard.writeText(value);
     setCopiedField(field);
@@ -67,6 +50,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    setSubmitError("");
     setIsSubmitting(true);
     const result = await submitContactForm(values);
     setIsSubmitting(false);
@@ -76,30 +60,17 @@ export function ContactSection({ settings }: ContactSectionProps) {
       form.reset();
       setTimeout(() => setIsSuccess(false), 5000);
     } else {
-      console.error(result.error);
-      // Optional: Add toast notification for error
+      setSubmitError(result.error || "Could not send your message. Please try again or email me directly.");
     }
   }
 
   return (
-    <section id="contact" className="py-20 md:py-24 bg-background relative">
-      {/* Floating WhatsApp Button */}
-      <Link
-        href="https://wa.me/918332924488"
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-6 right-6 z-50 bg-primary text-primary-foreground p-3.5 rounded-xl border border-border shadow-md hover:bg-primary/90 transition-colors flex items-center justify-center"
-      >
-        <MessageSquare className="w-5 h-5" strokeWidth={1.5} />
-        <span className="sr-only">WhatsApp (+91 8332924488)</span>
-      </Link>
-
+    <section id="contact" className="scroll-mt-16 py-20 md:py-24 bg-background relative">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-2xl mb-12 space-y-3">
-          <p className="text-xs font-mono text-primary">08 // CONTACT</p>
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground">Get in Touch</h2>
           <p className="text-muted-foreground text-base leading-relaxed">
-            Have a project in mind or want to collaborate? Send a message below.
+            Reach out about software engineering roles, internships, or technical collaboration.
           </p>
         </div>
 
@@ -115,7 +86,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
             <div className="space-y-2">
               <h3 className="text-xl font-semibold text-foreground">Contact Information</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Fill out the form and I will respond within 24 hours. You can also reach me directly by email or phone.
+                Use the form or reach me directly by email.
               </p>
             </div>
 
@@ -184,7 +155,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                     </button>
                   </div>
                   <a
-                    href="https://wa.me/918332924488"
+                    href={whatsapp}
                     target="_blank"
                     rel="noreferrer"
                     className="text-primary hover:underline text-xs font-medium mt-1 inline-block"
@@ -263,9 +234,9 @@ export function ContactSection({ settings }: ContactSectionProps) {
                         name="subject"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Package / Subject</FormLabel>
+                            <FormLabel>Subject</FormLabel>
                             <FormControl>
-                              <Input placeholder="Starter Package / Project Inquiry" {...field} className="bg-background rounded-lg" />
+                              <Input placeholder="Engineering opportunity" {...field} className="bg-background rounded-lg" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -280,7 +251,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                             <FormLabel>Message</FormLabel>
                             <FormControl>
                               <Textarea
-                                placeholder="Project details, timeline, and goals"
+                                placeholder="Tell me what you have in mind"
                                 className="min-h-[140px] resize-none bg-background rounded-lg"
                                 {...field}
                               />
@@ -290,6 +261,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                         )}
                       />
 
+                      {submitError && <p role="alert" className="text-sm text-destructive">{submitError}</p>}
                       <Button type="submit" className="w-full rounded-lg h-11 text-sm font-medium" disabled={isSubmitting}>
                         {isSubmitting ? (
                           <span className="flex items-center gap-2">

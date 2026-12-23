@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { siteOrigin } from "@/lib/site-origin";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -21,16 +22,11 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["400", "500", "600"],
-});
-
 export const metadata: Metadata = {
+  metadataBase: siteOrigin,
   title: "Kadali Bhargava Sri Ram | Full-Stack Developer & AI/ML Enthusiast",
   description:
-    "Personal portfolio and web development studio for Kadali Bhargava Sri Ram. Building scalable web applications and intelligent digital experiences.",
+    "Engineering projects, experience, and resume for Kadali Bhargava Sri Ram, a full-stack developer and B.Tech CSE (AI & ML) student.",
 };
 
 export default function RootLayout({
@@ -41,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="scroll-smooth" data-scroll-behavior="smooth">
       <body
-        className={`${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} font-sans antialiased bg-background text-foreground min-h-screen flex flex-col`}
+        className={`${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background text-foreground min-h-screen flex flex-col print:bg-white print:text-black`}
         id="top"
       >
         <ThemeProvider
